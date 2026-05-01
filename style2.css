@@ -1,0 +1,197 @@
+
+@import url("./style1.css");
+
+/* Typography + color tokens */
+
+
+html,body{
+  font-family: "Bebas Neue", sans-serif;
+  color: #2B2726;
+  font-size: 1.2rem;
+}
+
+.project-title,
+h1,h2,h3,.project-header .project-title {
+  color: #B0413F;
+  font-family: "Bebas Neue", sans-serif;
+}
+
+/* Ensure main project text uses the off‑white/beige */
+.project-container,
+.project-summary,
+.project-gallery,
+.project-footer,
+.pager,
+.back-link,
+.project-hero.fullscreen .project-summary {
+  color: #E4D3C1;
+}
+
+/* Keep back-button contrast (background is beige, text remains dark) */
+.back-button{
+  color:#E4D3C1;
+  background:#2B2726;
+}
+
+/* Page container */
+.project-container{
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: rgba(255,255,255,0.02);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  border-radius: 8px;
+  color: #E4D3C1;
+  font-family: "Cormorant Garamond", serif;
+}
+
+/* Header / Back link */
+.project-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  margin-bottom:1.5rem;
+}
+.project-title{
+  font-family: "Bebas Neue", sans-serif;
+  font-size:3.2rem;
+  color:#B0413F;
+  letter-spacing:2px;
+}
+.back-link{
+  color:#E4D3C1;
+  text-decoration:none;
+  background:transparent;
+  border:2px solid rgba(224,211,193,0.08);
+  padding:.45rem .9rem;
+  border-radius:6px;
+  transition:all .18s ease;
+}
+.back-link:hover{ transform:translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.25); }
+
+/* Hero area with image and summary */
+.project-hero{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:2rem;
+  align-items:center;
+  margin-bottom:2rem;
+}
+.project-media img{
+  width:100%;
+  height:auto;
+  border-radius:6px;
+  display:block;
+  box-shadow:0 12px 36px rgba(0,0,0,0.35);
+}
+.project-summary{
+  color:#E4D3C1;
+  line-height:1.6;
+  font-size:1.05rem;
+}
+
+.project-gallery{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap:1rem;
+  margin-top:1.5rem;
+}
+.project-gallery img{
+  width:100%;
+  border-radius:6px;
+  object-fit:cover;
+}
+
+.project-footer{
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  margin-top:2rem;
+}
+.pager{
+  display:inline-block;
+  color:#E4D3C1;
+  text-decoration:none;
+  padding:.6rem 1rem;
+  border-radius:6px;
+  border:1px solid rgba(224,211,193,0.06);
+}
+.pager:hover{ transform:translateY(-3px); }
+
+@media (max-width:880px){
+  .project-hero{ grid-template-columns: 1fr; }
+  .project-title{ font-size:2.4rem; }
+  .project-container{ margin:2rem 1rem; padding:1rem; }
+}
+
+.back-button{
+  position:fixed;
+  top:18px;
+  left:18px;
+  z-index:999;
+  background:#2B2726;
+  color:#E4D3C1;
+  padding:.6rem .9rem;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:700;
+  box-shadow:0 6px 18px rgba(0,0,0,0.3);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.back-button:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,0,0,0.35); }
+
+.project-hero.fullscreen{
+  width:100vw;
+  height:100vh;
+  margin:0;
+  padding:2rem;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:2rem;
+  align-items:center;
+  background:linear-gradient(180deg, rgba(43,39,38,0.96) 0%, rgba(43,39,38,0.9) 100%);
+  box-sizing:border-box;
+}
+
+.project-hero.fullscreen .project-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:0;
+  display:block;
+  box-shadow:none;
+}
+
+.project-hero.fullscreen .project-summary{
+  background: #E4D3C1;
+  padding:2rem;
+  border-radius:8px;
+  color:#2B2726;
+  line-height:1.6;
+  font-size:1.05rem;
+  height:calc(100vh - 4rem);
+  overflow:auto;
+}
+
+/* Ensure responsive stacking on small screens */
+@media (max-width:880px){
+  .project-hero.fullscreen{ grid-template-columns:1fr; padding:1rem; min-height:100vh; height:auto; }
+  .project-hero.fullscreen .project-media img{ height:40vh; }
+  .project-hero.fullscreen .project-summary{ height:auto; margin-top:1rem; }
+  .back-button{ top:12px; left:12px; padding:.5rem .75rem; }
+}
+
+
+.project-hero.fullscreen {
+  box-sizing: border-box;
+  height: 100vh;      /* exact viewport height */
+  overflow: hidden;   /* prevent hero from adding page scroll */
+}
+
+.project-hero.fullscreen .project-summary {
+  height: 100%;       /* fill its column */
+  max-height: 100%;
+  overflow: auto;     /* scroll inside the summary if content is long */
+  box-sizing: border-box;
+}
